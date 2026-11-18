@@ -1,0 +1,80 @@
+{
+  "total_customers": 1447,
+  "total_revenue": 425691.11,
+  "overall_churn_rate_pct": 77.0,
+  "revenue_at_risk": 227588.96,
+  "channel_breakdown": [
+    {
+      "channel": "Referral",
+      "customers": 289,
+      "churn_rate_pct": 65.1,
+      "avg_ltv": 423.04,
+      "total_revenue": 122258.66
+    },
+    {
+      "channel": "Paid Social",
+      "customers": 425,
+      "churn_rate_pct": 90.8,
+      "avg_ltv": 177.41,
+      "total_revenue": 75398.93
+    },
+    {
+      "channel": "Organic Search",
+      "customers": 491,
+      "churn_rate_pct": 74.3,
+      "avg_ltv": 323.25,
+      "total_revenue": 158713.95
+    },
+    {
+      "channel": "Email Campaign",
+      "customers": 242,
+      "churn_rate_pct": 72.3,
+      "avg_ltv": 286.44,
+      "total_revenue": 69319.57
+    }
+  ],
+  "segment_breakdown": [
+    {
+      "segment": "Champions",
+      "customer_count": 330,
+      "pct_of_base": 22.8,
+      "total_revenue": 230914.96,
+      "avg_customer_value": 699.74
+    },
+    {
+      "segment": "At-Risk High Spenders",
+      "customer_count": 201,
+      "pct_of_base": 13.9,
+      "total_revenue": 54946.59,
+      "avg_customer_value": 273.37
+    },
+    {
+      "segment": "Hibernating / Churned",
+      "customer_count": 448,
+      "pct_of_base": 31.0,
+      "total_revenue": 43427.49,
+      "avg_customer_value": 96.94
+    },
+    {
+      "segment": "Loyal Customers",
+      "customer_count": 292,
+      "pct_of_base": 20.2,
+      "total_revenue": 82121.93,
+      "avg_customer_value": 281.24
+    },
+    {
+      "segment": "Bargain Hunters",
+      "customer_count": 87,
+      "pct_of_base": 6.0,
+      "total_revenue": 7018.88,
+      "avg_customer_value": 80.68
+    },
+    {
+      "segment": "Promising Newcomers",
+      "customer_count": 89,
+      "pct_of_base": 6.2,
+      "total_revenue": 7261.26,
+      "avg_customer_value": 81.59
+    }
+  ]
+}
