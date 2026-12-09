@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Enterprise Customer Lifecycle, Cohort Retention & RFM Segmentation
 -- Compatible with PostgreSQL, Snowflake, BigQuery, and SQLite
--- Author: Anupma Kumari (@kanupma93-sketch)
+-- Author: Anupma Kumari (@anupmakumari2023-ship-it)
 -- =====================================================================
 
 -- ---------------------------------------------------------------------

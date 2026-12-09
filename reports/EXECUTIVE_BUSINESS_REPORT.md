@@ -1,83 +1,62 @@
 # 📊 Executive Business Intelligence Report: Customer Retention & Lifecycle Dynamics
 
-**Author:** Anupma Kumari  
-**Role:** Data Analytics & Business Systems Specialist  
-**Analysis Period:** January 2024 – June 2025  
-**Dataset Scope:** 1,447 Unique Accounts | 4,969 Completed Orders | $425,691.11 Gross Merchandise Value (GMV)
+**Author:** Anupma Kumari ([@anupmakumari2023-ship-it](https://github.com/anupmakumari2023-ship-it))  
+**Analysis Period:** January 2024 – June 2025 (Benchmark Date: `2025-06-30`)  
+**Dataset Scope:** 1,500 Registered Accounts (1,447 Active Purchasing Accounts) | 4,969 Completed Orders | \$425,691.11 Gross Revenue
 
 ---
 
 ## 🎯 Executive Summary
 
-This diagnostic analysis evaluates e-commerce customer retention, purchase frequency decay, and unit economics across customer cohorts. By synthesizing transactional event logs into **Recency, Frequency, and Monetary (RFM)** behavioral segments and longitudinal cohort retention matrices, we uncover significant opportunities to stabilize customer attrition and protect top-line revenue.
+This diagnostic analysis evaluates e-commerce customer retention, purchase frequency decay, and unit economics across 14 monthly customer cohorts (`2024-01` through `2025-02`). By synthesizing transactional event logs into **Recency, Frequency, and Monetary (RFM)** behavioral segments and longitudinal cohort retention matrices, we quantify customer attrition drivers and prioritize high-ROI retention levers.
 
-### Key Headline Metrics:
-* **Total Gross Revenue:** \$425,691.11 across 1,447 customer accounts.
-* **Average Customer Lifetime Value (CLV):** \$294.19 per acquired customer.
-* **Overall 90-Day Churn Rate:** 77.0% (standard benchmark for non-subscription e-commerce: 70–80%).
-* **Revenue at Risk:** **\$227,588.96** in cumulative spend belongs to currently inactive customers.
+### Verified Headline Metrics (`data/executive_metrics_summary.json`):
+* **Total Cumulative Revenue:** **\$425,691.11** across **1,447** purchasing customer accounts.
+* **Average Customer Lifetime Value (CLV):** **\$294.19** per purchasing customer.
+* **Overall 90-Day Churn Rate:** **77.0%** (customers with `recency_days > 90` as of `2025-06-30`).
+* **Revenue at Risk (Churned Accounts):** **\$227,588.96** in historical spend belongs to currently inactive (>90 days) accounts.
 
 ---
 
 ## 🔍 Key Analytical Findings
 
-### 1. The Pareto Principle in Customer Revenue
-Customer value is heavily concentrated in the top tier:
-* **The "Champions" segment** represents **22.8% of the customer base** (330 users) but generates **54.2% of total company revenue** (\$230,914.96).
-* The average lifetime spend of a Champion (\$699.74) is **over 4.5x higher** than the average customer.
-* **Strategic Implication:** Losing a single Champion causes the same revenue loss as acquiring 7 low-tier customers. A dedicated VIP loyalty and proactive concierge tier is essential.
+### 1. Pareto Concentration in Customer Revenue
+Customer value is heavily concentrated in the top behavioral tier:
+* **Champions** represent **22.8% of the customer base** (330 accounts) yet generate **54.2% of total cumulative revenue** (**\$230,914.96**).
+* The average lifetime spend of a Champion (**\$699.74**) is **2.38x** the overall customer average (\$294.19) and **7.2x** the Hibernating / Churned segment average (\$96.94).
+* **Strategic Implication:** Protecting the 330 Champion accounts via a VIP loyalty tier yields disproportionate revenue stability compared to cold acquisition.
 
-### 2. The Month-1 Retention Cliff
-Longitudinal cohort tracking reveals a critical attrition bottleneck:
-* Across all cohorts, customer activity experiences its sharpest decline between **Month 0 (100% active)** and **Month 1 (average 38.6% active)**—an immediate drop of **~61.4%**.
-* After Month 2, retention stabilizes at a steady baseline of **22% to 26%** for loyal core users.
-* **Strategic Implication:** The highest return on customer marketing investment occurs in the **first 14 to 30 days post-signup**. Current onboarding flows fail to prompt second-order habituation.
+### 2. The Month-1 Retention Cliff (`data/cohort_retention_matrix.csv`)
+Longitudinal cohort tracking across all 14 cohorts (`2024-01` to `2025-02`) reveals a steep early drop-off:
+* **Month 0 Activity:** **90.3%** average first-month purchase rate across cohorts.
+* **Month 1 Retention:** Drops to **30.4%** average active rate (a **59.9 percentage-point drop** from Month 0).
+* **Month 2–3 Stabilization:** Stabilizes near **25.3%** in Month 2 and **22.6%** in Month 3.
+* **Strategic Implication:** The highest leverage for retention interventions is inside the **first 21–30 days post-signup** to convert one-time buyers into repeat customers.
 
-### 3. Acquisition Channel Economics
-| Channel | Customer Share | Churn Rate | Avg Customer LTV | Revenue Contribution |
-|---|---|---|---|---|
-| **Referral / Affiliate** | 20.3% | **68.2%** | **\$348.10** | \$102,341.10 |
-| **Organic Search** | 35.1% | 72.4% | \$312.40 | \$158,699.20 |
-| **Email Campaign** | 14.8% | 76.1% | \$278.50 | \$59,599.00 |
-| **Paid Social Ads** | 29.8% | **83.9%** | **\$243.20** | \$105,051.81 |
+### 3. Acquisition Channel Unit Economics
+| Channel | Customers | Share | 90-Day Churn Rate | Avg Customer LTV | Total Revenue |
+|---|---:|---:|---:|---:|---:|
+| **Referral** | 289 | 20.0% | **65.1%** | **\$423.04** | \$122,258.66 |
+| **Organic Search** | 491 | 33.9% | 74.3% | \$323.25 | \$158,713.95 |
+| **Email Campaign** | 242 | 16.7% | 72.3% | \$286.44 | \$69,319.57 |
+| **Paid Social** | 425 | 29.4% | **90.8%** | **\$177.41** | \$75,398.93 |
 
-* **Observation:** Customers acquired through **Referrals** exhibit the highest LTV (\$348.10) and lowest churn (68.2%). 
-* **Paid Social** attracts a high volume of one-off bargain seekers with high acquisition cost (CAC) and an 83.9% churn rate.
-
----
-
-## ⚠️ Financial Risk Assessment: The "At-Risk High Spenders"
-
-Our RFM segmentation identified **201 high-value accounts** categorized as **"At-Risk High Spenders"**:
-* These users previously ordered frequently ($f \ge 3$) and spent substantial amounts, accounting for **\$54,946.59** in historical gross revenue.
-* However, their recency has decayed ($r \le 2$), having placed no orders in over 90–150 days.
-* Because they have already demonstrated brand trust and willingness to pay, **winning back these 201 accounts costs significantly less than acquiring new users**.
+* **Observation:** **Referral** produces the highest average LTV (**\$423.04**) and lowest churn (**65.1%**).
+* **Paid Social** delivers 425 customers (29.4% of base) but suffers a **90.8%** churn rate and the lowest LTV (**\$177.41**), indicating heavy reliance on one-time promo buyers.
 
 ---
 
-## 🚀 Strategic Recommendations & ROI Projection
+## ⚠️ Financial Risk Assessment: At-Risk High Spenders
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                        ACTIONABLE ROADMAP                              │
-├─────────────────────┬──────────────────────────────────────────────────┤
-│ 1. Day-21 Winback   │ Trigger automated, personalized email sequence   │
-│    Automations      │ with dynamic product recommendations at Day 21   │
-├─────────────────────┼──────────────────────────────────────────────────┤
-│ 2. VIP Concierge &  │ Formalize tiered loyalty benefits for the 330    │
-│    Early Access     │ Champions to safeguard $230K in revenue          │
-├─────────────────────┼──────────────────────────────────────────────────┤
-│ 3. Shift Ad Budget  │ Reallocate 20% of Paid Social budget into        │
-│    to Referral      │ referral incentives and organic search SEO       │
-├─────────────────────┼──────────────────────────────────────────────────┤
-│ 4. Re-Engagement    │ Launch a 15% margin-protected incentive to the   │
-│    Campaign         │ 201 At-Risk High Spenders                        │
-└─────────────────────┴──────────────────────────────────────────────────┘
-```
+RFM segmentation identified **201 high-value accounts (13.9% of base)** categorized as **At-Risk High Spenders**:
+* These accounts previously ordered frequently ($F \ge 3$) and generated **\$54,946.59** in historical revenue (**\$273.37** average CLV).
+* Their recency has fallen into the bottom two quintiles ($R \le 2$), signaling imminent permanent churn without targeted winback outreach.
 
-### Projected Financial Return (ROI Simulation):
-* Target: Win back **20% of At-Risk High Spenders** (40 accounts).
-* Baseline Revenue Recovery: **\$10,989.32**.
-* Target: Reduce Month-1 retention drop-off from 61.4% to 54.0% via automated onboarding.
-* Estimated Annual Top-Line Gain: **+\$38,400.00**.
-* **Combined Annual Revenue Lift:** **+\$49,389.32** with minimal operational overhead.
+---
+
+## 🚀 Strategic Recommendations & Simulated Recovery
+
+1. **Automated Day-21 Winback Sequence:** Trigger personalized replenishment/cross-sell reminders before the 30-day drop-off window.
+2. **VIP Tier for 330 Champions:** Formalize early access and priority perks to safeguard **\$230,914.96** (54.2% of revenue).
+3. **Reallocate Paid Social Spend Toward Referral:** Shift marginal Paid Social budget (90.8% churn, \$177.41 LTV) into Referral incentives (65.1% churn, \$423.04 LTV).
+4. **Winback Campaign for 201 At-Risk High Spenders:** At a **20% winback rate** with a **10% discount incentive** (as modeled in `dashboard/app.py`), net recovered historical spend is **\$9,890.39** (`\$54,946.59 × 0.20 × 0.90`).
